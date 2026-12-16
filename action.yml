@@ -84,6 +84,11 @@ runs:
         REF_NAME: ${{ github.ref_name }}
         RECIPE: ${{ inputs.recipe }}
       run: |
+        if [[ "${BASE_IMAGE##*/}" == *:* ]]; then
+          echo "BASE_IMAGE ($BASE_IMAGE) already has a tag, skipping."
+          exit 0
+        fi
+
         if [ -n "$BASE_REF" ]; then
           TAG="$BASE_REF"
         else
