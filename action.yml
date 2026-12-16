@@ -1,4 +1,4 @@
-name: 'Build Image'
+name: 'Build Desktop Image'
 description: 'Build a Vanilla OS image from a Vib recipe and push it for the runner architecture'
 author: 'Vanilla OS Contributors'
 branding:
