@@ -149,6 +149,8 @@ runs:
         labels: ${{ steps.meta.outputs.labels }}
         layers: true
         oci: true
+        extra-args: |
+          --rewrite-timestamp
 
     - name: Push by digest
       if: ${{ github.event_name != 'pull_request' }}
