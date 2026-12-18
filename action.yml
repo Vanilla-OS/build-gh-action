@@ -149,6 +149,10 @@ runs:
         labels: ${{ steps.meta.outputs.labels }}
         layers: true
         oci: true
+        extra-args: |
+          --source-date-epoch=${{ env.SOURCE_DATE_EPOCH }}
+          --rewrite-timestamp
+          --env SOURCE_DATE_EPOCH=${{ env.SOURCE_DATE_EPOCH }}
 
     - name: Push by digest
       if: ${{ github.event_name != 'pull_request' }}
@@ -157,6 +161,7 @@ runs:
       run: |
         buildah push \
           --compression-format zstd:chunked \
+          --compression-level 5 \
           --digestfile "${{ runner.temp }}/digest" \
           "${{ steps.build.outputs.image-with-tag }}" \
           "docker://${{ env.IMAGE_URL }}@@unknown-digest@@"
